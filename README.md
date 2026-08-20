@@ -8,7 +8,6 @@ Each folder is a standalone writeup: problem, architecture, real decisions made 
 
 | Project | What it is |
 |---|---|
-| [`satellite-cybersecurity-testbed/`](./satellite-cybersecurity-testbed) | Turning a portable edge server into an open-source satellite cybersecurity testbed (flatsat) — NASA's cFS, host-based intrusion detection, a real detected attack against the satellite command bus |
 | [`kb-rag-knowledgebase/`](./kb-rag-knowledgebase) | Self-hosted RAG knowledgebase (Ollama + AnythingLLM), CPU-only hardware, includes a real platform-migration story after hitting an unresolved upstream bug |
 | [`lead-automation-pipeline/`](./lead-automation-pipeline) | LangGraph agent pipeline automating B2B lead research, qualification, and personalized outreach drafting — 18 passing tests, ran in production |
 | [`technical-documentation-system/`](./technical-documentation-system) | Reusable, print-ready HTML documentation template system, shipped across 8 real hardware guides |
