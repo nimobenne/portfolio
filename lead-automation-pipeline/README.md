@@ -32,7 +32,7 @@ CSV row (missing email)
 
 ## Outcome
 
-Ran in production, replacing what was previously a fully manual per-company research and drafting workflow. Read a live pipeline CSV, wrote qualified leads' drafts to `output/`, updated status in place. Apollo API access was later removed 2026-07-27 (company decision, unrelated to the pipeline itself), cutting off the `apollo_node` email-lookup step — not running today, but built and proven end to end.
+Ran in production, replacing what was previously a fully manual per-company research and drafting workflow, and produced real results — genuine replies and booked meetings from leads it qualified and drafted outreach for, not just technically-correct output with no business impact. Read a live pipeline CSV, wrote qualified leads' drafts to `output/`, updated status in place. Apollo API access was later removed 2026-07-27 (company decision, unrelated to the pipeline itself), cutting off the `apollo_node` email-lookup step — not running today, but built and proven end to end.
 
 ## Skills demonstrated
 

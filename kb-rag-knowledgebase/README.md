@@ -1,11 +1,11 @@
 # Self-Hosted RAG Knowledgebase
 
-**Type:** Solo build, production deployment, July 2026
+**Type:** Solo build, live and in active use, July 2026 - present
 **Stack:** Ollama, AnythingLLM, Docker Compose, Python, Qwen2.5-7B, nomic-embed-text
 
 ## Problem
 
-A 7-person team's product and process knowledge (hardware specs, quoting/invoicing/shipping workflows) lived scattered across folders. New hires and existing staff had to know which file to open rather than being able to ask a question and get a sourced answer. The team wanted a searchable, AI-queryable internal knowledgebase — private, since some of the underlying content is business-sensitive, and low-maintenance, since there's no dedicated IT/ops function.
+A 7-person team's product and process knowledge (hardware specs, quoting/invoicing/shipping workflows) lived scattered across folders. New hires and existing staff had to know which file to open rather than being able to ask a question and get a sourced answer. Proposed and built a searchable, AI-queryable internal knowledgebase to fix it — private, since some of the underlying content is business-sensitive, and low-maintenance, since there's no dedicated IT/ops function.
 
 ## Constraints
 
@@ -44,7 +44,7 @@ At that point the call was made to re-platform rather than keep working around a
 
 ## Outcome
 
-Live and in use. Workspace deployed with the full corpus embedded, multi-user accounts, and a working citation-based chat interface, running entirely on self-hosted infrastructure with no per-seat SaaS cost.
+Live and actively used and improved solo, ahead of a planned team-wide rollout as part of the company's own AI product effort. Workspace deployed with the full corpus embedded, multi-user accounts, and a working citation-based chat interface, running entirely on self-hosted infrastructure with no per-seat SaaS cost.
 
 ## Skills demonstrated
 
