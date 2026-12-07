@@ -1,6 +1,7 @@
 # Lead Automation Pipeline
 
 **Status:** Built and used in real outreach. Stopped when the company removed access to the contact-data API in July 2026.
+
 **Stack:** Python, LangGraph, Claude API, Tavily search API, Apollo API, pytest
 
 ## The problem

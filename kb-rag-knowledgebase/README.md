@@ -1,6 +1,7 @@
 # Self-Hosted RAG Knowledgebase
 
 **Status:** Running on a self-hosted VM.
+
 **Stack:** Ollama, Open WebUI, Docker Compose, Python, Qwen2.5 7B
 
 ## The problem

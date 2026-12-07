@@ -1,6 +1,7 @@
 # Technical Documentation System
 
 **Status:** The standard format for the company's hardware service guides.
+
 **Stack:** HTML and CSS (print layout), ffmpeg, headless Chromium
 
 ## The problem

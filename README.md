@@ -9,6 +9,6 @@ Each write-up covers the problem, what I built, what went wrong and how I fixed 
 | [Lead Automation Pipeline](./lead-automation-pipeline) | Researches B2B leads, checks the fit and drafts outreach in the contact's language. A person approves every send. |
 | [Self-Hosted RAG Knowledgebase](./kb-rag-knowledgebase) | A private knowledge base that answers questions with sources, on a machine with no GPU. |
 | [Technical Documentation System](./technical-documentation-system) | A print-ready, on-brand template for hardware service guides. |
-| [Satellite Cybersecurity Testbed](./satellite-cybersecurity-testbed) | Whitepaper: a ground copy of a satellite's command system, built from open-source parts, to practise attacks and detection. |
+| [Satellite Cybersecurity Testbed](./satellite-cybersecurity-testbed) | Whitepaper: an AI-run satellite cybersecurity lab on one box, using real NASA flight software. One AI attacks, sensors detect, a second AI reports. Demoed live at BEST Defence 2026. |
 
 Code for these stays private because it was built for an employer. This repo holds the write-ups only.
