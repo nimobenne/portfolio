@@ -1,37 +1,45 @@
-# Satellite Cybersecurity Testbed (Flatsat) — Solo Systems Build
+# Satellite Cybersecurity Testbed on a Single Edge Node
 
-**Type:** First solo engineering assignment, in progress, July 2026
-**Stack:** NASA cFS (Core Flight System), Proxmox/Scale Computing HCI, Suricata, Zeek, Wazuh SIEM — all open source
+*Whitepaper*
 
-## Problem
+## Summary
 
-Real satellites can't be used for cybersecurity testing or training — they're single-instance, must stay operational, and touching a flight vehicle is not an option. A "flatsat" solves this by replicating satellite subsystems on the ground so researchers can attack, defend, and train against something realistic without risk. Existing flatsats are bespoke, fixed-lab installations, expensive to replicate. The assignment: build one that runs on a single portable edge-compute node, entirely from open-source software, as a general capability demonstration — a working proof, not a slideware pitch.
-
-Given as a first solo assignment: no dedicated satellite/RF/cybersecurity background going in, part-time, no budget, no team.
+You can't run attacks against a real satellite to test or train security teams. A "flatsat" solves that: it copies a satellite's systems on the ground so you can attack and defend them safely. Most flatsats are custom lab setups that are expensive to copy. This paper shows one approach: a small flatsat that runs on one portable edge-compute node, built only from open-source software, that can detect a real attack on a satellite's command system.
 
 ## Approach
 
-- **Scoped a full 5-layer reference architecture first** (compute core, satellite subsystem payloads, cyber instrumentation, remote access/training, anomaly detection), then deliberately narrowed to one disciplined pilot before building anything: prove **one real spacecraft-protocol attack, detected** — an attack against the actual satellite command/telemetry bus (CCSDS space packets via NASA's cFS), not generic IP traffic dressed up with satellite labels. A generic network-IDS demo would be indistinguishable from any other network demo; the protocol-specific attack surface is what makes the proof point credible.
-- **De-risked the highest-uncertainty step first.** Before committing to an architecture, time-boxed a spike on NASA's full NOS3 small-satellite simulator. It proved too heavy for the available hardware, so the build pivoted to cFS's lighter core directly — a real go/no-go decision made from hands-on evidence, not assumption.
-- **Built a personal review-gate system to compensate for working solo in an unfamiliar domain**: six role-scoped technical advisor personas (systems/HCI architecture, satellite subsystem modeling, detection engineering, red-team/attack realism, RF/SDR, and a claims-discipline editor), each queried before locking in an architecture decision or declaring a capability "proven."
+**Start small.** The full design has five layers: compute, simulated satellite systems, security monitoring, remote training access and anomaly detection. The pilot proves just one thing: an attack on the satellite's own command protocol, detected. A plain network intrusion demo would look like any other network demo. An attack on the satellite protocol itself is what makes the testbed worth having.
 
-## What's actually working
+**Test the riskiest part first.** NASA's full NOS3 small-satellite simulator needed more memory than the node had. The pilot uses NASA's lighter Core Flight System (cFS) instead.
 
-- **Full command-and-telemetry loop proven end to end** — cFS built and running, its command interface reachable and responding correctly over the network from a second machine, not just loopback.
-- **A real architecture pivot when the first plan didn't hold up**: network-level traffic mirroring for the sensor layer turned out to be unsupported on the hypervisor's virtual switch. Rather than forcing that plan, the design was pivoted to host-based instrumentation (Suricata + Zeek running directly on the target node), a legitimate and recognized alternative (HIDS-style vs. NIDS-style) — and the resulting change in what could honestly be claimed ("host-based instrumentation," not "network sensor") was tracked explicitly rather than glossed over.
-- **A working detection rule against a real attack technique**: a custom Suricata rule matching the satellite command bus's actual command signature with a rate threshold, modeling a command-replay/flood attack. Verified both ways — a single legitimate command produces no alert, a rapid burst of repeated commands fires the alert — confirming the rule actually discriminates rather than just matching on presence.
-- **A real gap surfaced and documented, not hidden**: the flight-software target itself has no application-layer replay protection — the network-layer detection rule is the only thing catching the replay technique. That's an accurate, useful finding about the system under test, kept in the record rather than smoothed over.
-- **SIEM integration underway**: standing up an open-source SIEM (Wazuh) to centralize alerts instead of leaving detection results in scattered logs — the step that turns a one-off detection demo into something that looks like a real security operations workflow.
+## Reference architecture
 
-## Engineering discipline applied throughout
+| Layer | Open-source parts |
+|---|---|
+| Simulated satellite | NASA Core Flight System (cFS) |
+| Ground station | OpenC3 COSMOS |
+| Security monitoring | Suricata, Zeek |
+| Central alerts | Wazuh SIEM |
+| Attack tooling | MITRE Caldera |
 
-- Every claim is tracked against what's actually been demonstrated vs. what's still aspirational — the architecture's broader differentiators (multi-node clustering, portability, disconnected/air-gapped operation) are explicitly kept out of any "proven" claim, since a single-node software pilot doesn't exercise them.
-- Real infrastructure problems were diagnosed and fixed as they came up (a storage volume undersized relative to the virtual disk it was carved from, requiring a live partition/filesystem grow) rather than worked around.
-- A lightweight "what's actually happening" status log is kept separate from the full technical detail, on the assumption that a manager-facing update and an engineering handoff document should not be the same artifact.
+Everything runs in virtual machines on one edge node. The pilot so far uses cFS, Suricata and Zeek. Wazuh is being added, and COSMOS and Caldera are planned.
 
-## Skills demonstrated
+## What the pilot showed
 
-- Systems engineering under real ambiguity: scoping a large architecture, then cutting it down to the smallest pilot that still proves something real
-- Hands-on infrastructure work across virtualization, networking, and security tooling — not just architecture on paper
-- Honest engineering communication: tracking exactly what's proven vs. assumed, and treating an architecture pivot as a documented decision rather than a quiet workaround
-- Building personal process (the advisor review-gate system) to de-risk solo work in an unfamiliar technical domain
+- **Commands and telemetry work end to end.** cFS runs and answers commands from a second machine across the network, not just on the same machine.
+- **A detection rule that tells attacks from normal traffic.** A Suricata rule matches the satellite's command signature, with a rate limit, to catch a replay or flood attack. One normal command raises no alert. A fast burst of repeated commands does.
+- **A gap in the target itself.** The flight software has no replay protection of its own. In this setup, the network rule is the only thing that catches the replay.
+
+## Design change: host-based monitoring
+
+The first plan copied network traffic to separate sensors. The hypervisor's virtual switch can't do that. The pilot runs Suricata and Zeek on the target machine instead. This is a standard alternative, but it changes the claim: the pilot shows host-based detection, not a separate network sensor.
+
+## Limits
+
+Some benefits of the full design are not proven by a single-node software pilot: clustering across nodes, moving the kit between sites, and running fully offline. They are design goals, not results.
+
+## Next steps
+
+- Send all alerts to Wazuh for one central view.
+- Add more attack types from MITRE Caldera.
+- Run the full five-layer design on the same node.

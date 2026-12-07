@@ -1,42 +1,35 @@
 # Lead Automation Pipeline
 
-**Type:** Solo build, shipped and ran in production — Apollo API access was later removed 2026-07-27 (company decision), so it's not running today
-**Stack:** Python, LangGraph, Anthropic Claude API, Tavily search API, Apollo API, pytest
+**Status:** Built and used in real outreach. Stopped when the company removed access to the contact-data API in July 2026.
+**Stack:** Python, LangGraph, Claude API, Tavily search API, Apollo API, pytest
 
-## Problem
+## The problem
 
-International B2B outreach (across multiple countries and languages) requires the same repeated research cycle per company: is this company a fit, who's the right contact, what's their verified email, and what should the opening message say — before a single email gets sent. Done manually per lead, this doesn't scale past a handful of companies a day.
+Outreach to companies in several countries meant the same research for every lead. Is the company a fit? Who should we contact? What is their email? What should the first message say, and in which language? Done by hand, that capped us at a few companies a day.
 
-## Architecture
+## What I built
 
-A LangGraph state graph, each node a discrete agent with a single responsibility:
+A LangGraph pipeline. Each step does one job:
 
 ```
-CSV row (missing email)
-    -> research_node    (Tavily web search: company + contact facts)
-    -> qualify_node      (rule-based fit check: type, vertical, disqualifying signals)
-    -> contact_node       (role-based routing: language by country, tone by seniority)   [qualified only]
-    -> apollo_node          (Apollo API verified-email lookup)                            [qualified only]
-    -> email_writer_node      (personalized email in the contact's language)              [qualified only]
-    -> output/ draft + updated CSV
+Lead from a CSV
+  -> research    web search for facts about the company and contact
+  -> qualify     rule-based fit check; poor fits stop here
+  -> contact     pick language by country and tone by seniority
+  -> email       look up a verified email address
+  -> write       draft the message in the contact's language
+  -> output      save the draft and update the CSV
 ```
 
-- **Qualification is a real gate, not a formality** — the graph short-circuits unqualified leads before spending an API call on email lookup or writing, keyed off explicit rules (company type, employee-count band, hard disqualifiers like distributor-only or software-only signals) rather than a vague LLM judgment call.
-- **Routing logic lives in config, not code** — country-to-language mapping and seniority-to-tone rules (`config/criteria.py`, `config/templates.py`) are data the pipeline reads, so extending to a new market or adjusting a rule doesn't require touching agent logic.
-- **Deterministic contact-selection and copy rules** — proof lines rotate per successful contact rather than repeating, and message structure/tone is picked by role (question-opener for owner/C-suite vs. observation-hook for sales/BD contacts) rather than one generic template for everyone.
-- **Every external call isolated behind its own agent module** (`agents/research.py`, `agents/apollo.py`, `agents/email_writer.py`) — makes the graph easy to test node-by-node with mocks instead of needing live API calls to verify logic.
+- **Bad fits stop early.** The fit check uses clear rules: company type, size and deal-breakers such as "distributor only". A lead that fails costs no lookup or writing calls.
+- **Rules live in config, not code.** Language by country and tone by role are data files. Adding a new market doesn't touch the pipeline.
+- **Messages match the reader.** Owners and executives get a question opener. Sales contacts get an observation opener.
+- **A person approves every message.** Nothing is sent automatically.
 
 ## Testing
 
-18 passing tests, every agent mocked — the qualification rules, routing logic, and graph wiring are verified independently of the live search/email APIs, so the test suite runs without API keys or network access and catches logic regressions before they cost an API call.
+18 tests, each with the outside APIs mocked. They check the fit rules, the routing and the step order, and they run without API keys or network access.
 
-## Outcome
+## Result
 
-Ran in production, replacing what was previously a fully manual per-company research and drafting workflow, and produced real results — genuine replies and booked meetings from leads it qualified and drafted outreach for, not just technically-correct output with no business impact. Read a live pipeline CSV, wrote qualified leads' drafts to `output/`, updated status in place. Apollo API access was later removed 2026-07-27 (company decision, unrelated to the pipeline itself), cutting off the `apollo_node` email-lookup step — not running today, but built and proven end to end.
-
-## Skills demonstrated
-
-- Agentic workflow design with LangGraph — modeling a real business process as a directed graph of single-responsibility nodes rather than one monolithic script
-- API integration across three separate external services (LLM, web search, contact-data enrichment) composed into one pipeline
-- Test design for agentic systems — mocking LLM/API-backed nodes to get fast, deterministic coverage of the actual decision logic
-- Config-driven extensibility — separating business rules (which change often) from pipeline structure (which shouldn't)
+It replaced the manual research and drafting work and led to real replies and booked meetings. The email lookup step stopped working when API access was removed, so the pipeline is not running today.

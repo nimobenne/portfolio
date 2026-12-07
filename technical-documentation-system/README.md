@@ -1,29 +1,25 @@
-# Partner-Facing Technical Documentation System
+# Technical Documentation System
 
-**Type:** Solo build, in production use
-**Stack:** HTML/CSS (print-optimized), ffmpeg, headless Chromium (PDF verification)
+**Status:** The standard format for the company's hardware service guides.
+**Stack:** HTML and CSS (print layout), ffmpeg, headless Chromium
 
-## Problem
+## The problem
 
-Hardware maintenance and warranty guides for a physical product line existed only as informal notes, if they existed at all. There was no consistent, brand-accurate format for partner-facing documentation, and no repeatable process for turning a hands-on repair procedure into a shippable document.
+Hardware maintenance and warranty steps lived in informal notes, or nowhere. There was no standard format for guides partners could use.
 
-## What was built
+## What I built
 
-A reusable HTML template system, not a one-off document:
+A reusable HTML template, not a one-off document.
 
-- **A blank starting template** (`_TEMPLATE.html`) carrying the actual brand system — correct fonts, exact brand colors sampled from the logo, A4 print layout via CSS `@page` rules — so every new guide starts from a real, brand-correct base instead of being rebuilt from scratch or drifting from the last one.
-- **8 guides shipped in this format**, two (PDU and PSU replacement) built end-to-end from live hands-on hardware work: real photography, procedure verified by physically performing the repair, not written from assumption. The remaining guides are explicitly marked as drafts wherever a step hasn't been physically verified yet — no invented steps presented as confirmed.
-- **A documented photo pipeline** — a recurring file-size problem (one guide hit 93MB from unscaled 4K source photos) was traced and fixed with a standard downscale step (`ffmpeg -i in.png -vf scale=1600:-1 -q:v 3 out.jpg`, full-resolution originals kept in a separate archive folder), turned into a documented rule so the same mistake doesn't recur in future guides.
-- **A real print-output bug, root-caused, not worked around** — PDF export was clipping content at the margins. Rather than accepting a manual workaround each time, the CSS was diagnosed and fixed by rendering the page standalone through headless Chromium (`--headless --print-to-pdf`) to confirm the fix independent of the browser's interactive print dialog, then confirming the actual dialog setting (Margins: None, not Default) that had been masking the underlying CSS issue.
-- **Proven generalization** — the same template was used to convert an unrelated legacy PDF (a hardware spec sheet) into the new format, confirming it works as a general documentation system and not just a repair-guide format.
+- **One starting file.** The template carries the brand fonts, colours taken from the logo and an A4 print layout. Every new guide starts from it, so guides look the same.
+- **Tested on real hardware.** I wrote the first guides while doing the repairs myself, with my own photos. A step I haven't done on real hardware stays marked as a draft.
+- **It works for more than guides.** I converted an old spec-sheet PDF into the same format to check the template works for other documents.
 
-## Outcome
+## Problems I fixed
 
-The gold-standard format for all future partner-facing hardware documentation at the company. The same 16-file guide set also became the seed content for a separate RAG knowledgebase project — one build feeding directly into another.
+- **Huge files.** One guide grew to 93 MB because of full-size 4K photos. Every photo now gets shrunk first (`ffmpeg -i in.png -vf scale=1600:-1 -q:v 3 out.jpg`), and the originals are kept in a separate folder.
+- **Cut-off PDFs.** Printing to PDF cut off content at the edges. I printed the page with headless Chromium to test the CSS outside the browser's print window. That showed a real CSS fault, plus one print setting (Margins: None) that had been hiding it.
 
-## Skills demonstrated
+## Result
 
-- Building reusable systems instead of one-off documents — a template that encodes brand and layout decisions once, applied consistently after
-- Root-cause debugging of a real production defect (print margin bug) rather than accepting a manual workaround
-- Process discipline: turning a one-time mistake (the 93MB file) into a documented, repeatable fix
-- Honest representation of incomplete work — drafts marked as drafts, no fabricated verification steps
+The template is now used for every new hardware service guide. The finished guides also feed the [knowledge base](../kb-rag-knowledgebase) as source documents.

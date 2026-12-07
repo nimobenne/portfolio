@@ -1,17 +1,14 @@
 # Portfolio
 
-Solo technical writeups of systems I designed and built while working as a technical sales specialist at a portable edge-computing hardware company. I'm not a formally trained engineer — these were built out of necessity, learned hands-on, under real constraints (hardware limits, no team, no budget, ambiguous scope).
+Write-ups of systems I built on the job in technical sales at an edge-computing hardware company. I built each one alone, with real limits: fixed hardware, no budget and no team.
 
-Each folder is a standalone writeup: problem, architecture, real decisions made (including the ones that didn't work out and had to change), outcome, and what it demonstrates.
-
-## Projects
+Each write-up covers the problem, what I built, what went wrong and how I fixed it, and where it stands now. Product names and internal details are left out.
 
 | Project | What it is |
 |---|---|
-| [`kb-rag-knowledgebase/`](./kb-rag-knowledgebase) | Self-hosted RAG knowledgebase (Ollama + AnythingLLM), CPU-only hardware, includes a real platform-migration story after hitting an unresolved upstream bug |
-| [`lead-automation-pipeline/`](./lead-automation-pipeline) | LangGraph agent pipeline automating B2B lead research, qualification, and personalized outreach drafting — 18 passing tests, ran in production |
-| [`technical-documentation-system/`](./technical-documentation-system) | Reusable, print-ready HTML documentation template system, shipped across 8 real hardware guides |
+| [Lead Automation Pipeline](./lead-automation-pipeline) | Researches B2B leads, checks the fit and drafts outreach in the contact's language. A person approves every send. |
+| [Self-Hosted RAG Knowledgebase](./kb-rag-knowledgebase) | A private knowledge base that answers questions with sources, on a machine with no GPU. |
+| [Technical Documentation System](./technical-documentation-system) | A print-ready, on-brand template for hardware service guides. |
+| [Satellite Cybersecurity Testbed](./satellite-cybersecurity-testbed) | Whitepaper: a ground copy of a satellite's command system, built from open-source parts, to practise attacks and detection. |
 
-## Why these
-
-Each one required picking a stack under a real constraint (hardware ceiling, no budget, solo/no team), hitting a real problem mid-build, and making a documented decision about it rather than a quiet workaround. None of these are tutorials or greenfield toy projects — they replaced a real manual process or shipped to real users.
+Code for these stays private because it was built for an employer. This repo holds the write-ups only.
