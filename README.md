@@ -12,3 +12,13 @@ Each write-up covers the problem, what I built, what went wrong and how I fixed 
 | [Satellite Cybersecurity Testbed](./satellite-cybersecurity-testbed) | Whitepaper: an AI-run satellite cybersecurity lab on one box, using real NASA flight software. One AI attacks, sensors detect, a second AI reports. Demoed live at BEST Defence 2026. |
 
 Code for these stays private because it was built for an employer. This repo holds the write-ups only.
+
+## AI projects with public code
+
+I built these on my own time. Each README has the test results, the limits and what broke.
+
+| Project | What it is | Key result |
+|---|---|---|
+| [WidgetAI](https://github.com/nimobenne/widgetai) | A site assistant that answers only from the site's own pages. [Live demo](https://chat-bot-widget-two.vercel.app/docs-demo) | Vector search passed 48 of 55 questions, keyword search 31. |
+| [Lead Agent](https://github.com/nimobenne/lead-agent) | An agent that judges company fit from quoted evidence and drafts a message for approval. | 30 of 30 decisions right, keyword rules 14, on short invented pages. |
+| [Clip Finder](https://github.com/nimobenne/clip-finder) | Finds the best moments in a long video and makes captioned vertical clips. | Blind test: 6 of 10 picks worth posting, 2 of 10 random clips. Not proof yet. |
