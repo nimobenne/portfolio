@@ -19,6 +19,6 @@ I built these on my own time. Each README has the test results, the limits and w
 
 | Project | What it is | Key result |
 |---|---|---|
-| [WidgetAI](https://github.com/nimobenne/widgetai) | A site assistant that answers only from the site's own pages. [Live demo](https://chat-bot-widget-two.vercel.app/docs-demo) | Vector search passed 48 of 55 questions, keyword search 31. |
-| [Lead Agent](https://github.com/nimobenne/lead-agent) | An agent that judges company fit from quoted evidence and drafts a message for approval. | 30 of 30 decisions right, keyword rules 14, on short invented pages. |
-| [Clip Finder](https://github.com/nimobenne/clip-finder) | Finds the best moments in a long video and makes captioned vertical clips. | Blind test: 6 of 10 picks worth posting, 2 of 10 random clips. Not proof yet. |
+| [WidgetAI](https://github.com/nimobenne/widgetai) | A site assistant that answers only from the site's own pages. [Live demo](https://chat-bot-widget-two.vercel.app/docs-demo) | Passed 48 of 55 test questions with vector search and 31 with keyword search. |
+| [Lead Agent](https://github.com/nimobenne/lead-agent) | An agent that decides if a company is a good fit, quotes its evidence and drafts a message for a person to approve. | Got all 30 invented companies right. Keyword rules got 14. The pages were short and easy. |
+| [Clip Finder](https://github.com/nimobenne/clip-finder) | Finds the best moments in a long video and makes captioned vertical clips. | In a blind test I would have posted 6 of its 10 picks and 2 of 10 random clips. The test is too small to prove it works. |
